@@ -63,7 +63,7 @@ const LandingComponent = ({ onConfirm }: any) => {
    * States
    */
   const [username, setUsername] = useState<string>("gameranthemtv");
-  const [gameName, setGameName] = useState<string>("fc 2026 on pc using steam");
+  const [gameName, setGameName] = useState<string>("fc 2026");
   const [totalFollowersGoal, setTotalFollowersGoal] = useState<number>(15);
   const [totalLikesGoal, setTotalLikesGoal] = useState<number>(1500);
 
@@ -299,45 +299,6 @@ const ActionsComponent = ({
   );
 };
 
-// const LikesCountComponent = ({ totalLikes }: any) => {
-//   /**
-//    * States
-//    */
-//   const [goal, setGoal] = useState<number>(EXTERNAL_CONSTANTS.totalLikesGoal);
-
-//   useEffect(() => {
-//     if (totalLikes >= goal) {
-//       setGoal(goal + EXTERNAL_CONSTANTS.totalLikesGoal);
-//     }
-//   }, [totalLikes]);
-
-//   return (
-//     <div className="totalLikes">
-//       <div className="totalLikes__icon">
-//         <ImageComponent uri="https://iili.io/fvjuoZJ.png" />
-//       </div>
-//       <div className="totalLikes__progress_wrapper">
-//         <div className="totalLikes__progress_visual">
-//           <div
-//             style={{ width: Math.ceil((totalLikes / goal) * 100) }}
-//             className="totalLikes__progress__active"
-//           />
-//         </div>
-
-//         <div className="totalLikes__wrapper">
-//           <span className="totalLikes__text">
-//             <SlotCounter value={numberFormatterUtility(totalLikes)} />
-//           </span>
-//           <div className="totalLikes__textSeparator" />
-//           <span className="totalLikes__text">
-//             {numberFormatterUtility(goal)}
-//           </span>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
 const NewFollowersCountComponent = ({
   payload,
   newFollowers,
@@ -361,12 +322,6 @@ const NewFollowersCountComponent = ({
         },
         ...playQueue,
       ]);
-      // The below option would be verry snappy and full celebration would not be
-      // heard for the new follows
-      // NEW_FOLLOWER_AUDIO.currentTime = 0;
-      // CHEER_AUDIO.currentTime = 0;
-      // NEW_FOLLOWER_AUDIO.play();
-      // CHEER_AUDIO.play();
     }
   }, [newFollowers]);
 

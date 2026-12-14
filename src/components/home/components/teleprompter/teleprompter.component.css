@@ -32,10 +32,10 @@
 }
 
 .advertContent__content__img {
-  width: 20px;
-  height: 20px;
+  height: 16px;
   display: flex;
   align-items: center;
+  margin-right: 5px;
 }
 
 .advertContent__content__wrapper__img {
@@ -44,7 +44,6 @@
 }
 
 .advertContent__content__instructions {
-  margin-top: -4px;
   font-size: 9px;
   font-family: "Inter", sans-serif;
   color: #ffffff;
