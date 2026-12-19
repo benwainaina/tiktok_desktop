@@ -4,9 +4,9 @@ import Marquee from "react-fast-marquee";
 import "./gifts.component.css";
 import { ImageComponent } from "../../shared/components/image.component";
 
-const GIFT_AUDIO = new Audio("https://benwainaina.github.io//gift.mp3");
+const GIFT_AUDIO = new Audio("https://benwainaina.github.io/gift.mp3");
 const PARTY_WHISTLE = new Audio(
-  "https://benwainaina.github.io//party-whistle.mp3",
+  "https://benwainaina.github.io/party-whistle.mp3",
 );
 
 export const GiftComponent = ({ payload: gift }: any) => {
