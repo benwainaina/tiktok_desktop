@@ -18,9 +18,6 @@ const NEW_FOLLOWER_AUDIO = new Audio(
   "https://benwainaina.github.io/newfolloweralert.mp3",
 );
 const CHEER_AUDIO = new Audio("https://benwainaina.github.io/cheer.mp3");
-const SUBSCRIBE_REQUEST = new Audio(
-  "https://benwainaina.github.io/subscribe-prompt.wav",
-);
 
 export const HomeComponent = () => {
   /**
@@ -313,13 +310,11 @@ const NewFollowersCountComponent = ({
   const [newFollowersGoalUpdate, setNewFollowersGoalUpdate] =
     useState<number>(newFollowersGoal);
   useEffect(() => {
-    const fiftyfity = Math.ceil(Math.random() * 100);
-    const fiftyfityThres = fiftyfity > 20;
     if (newFollowers) {
       setPlayQueue([
         {
-          main: fiftyfityThres ? NEW_FOLLOWER_AUDIO : SUBSCRIBE_REQUEST,
-          secondary: fiftyfityThres ? CHEER_AUDIO : undefined,
+          main: NEW_FOLLOWER_AUDIO,
+          secondary: CHEER_AUDIO,
           followerPayload: payload,
           payload,
           newFollowers,

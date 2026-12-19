@@ -1,7 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import "./teleprompter.component.css";
 import { EXTERNAL_CONSTANTS } from "../../../constants/constants";
+
+let SUBSCRIBE_PROMPTS = [
+  "https://benwainaina.github.io/sub-prompt-1.wav",
+  "https://benwainaina.github.io/sub-prompt-2.wav",
+  "https://benwainaina.github.io/sub-prompt-3.wav",
+  "https://benwainaina.github.io/sub-prompt-4.wav",
+  "https://benwainaina.github.io/sub-prompt-5.wav",
+];
 
 export const TeleprompterComponent = ({ gameName }: any) => {
   const [advertContent, setAdvertContent] = useState<any[]>([
@@ -20,6 +28,35 @@ export const TeleprompterComponent = ({ gameName }: any) => {
     { title: EXTERNAL_CONSTANTS.message },
     { title: `Game name = ${gameName}` },
   ]);
+
+  useEffect(() => {
+    const randomTalkTimeGen = () => 5 * 60 * 1000;
+    const audioPlayer = new Audio();
+    let randomTalkTime = randomTalkTimeGen();
+    const shuffleInPlace = (array: any) => {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    };
+    const interval = setInterval(() => {
+      SUBSCRIBE_PROMPTS = shuffleInPlace(SUBSCRIBE_PROMPTS);
+      const isPlaying =
+        !audioPlayer.paused &&
+        !audioPlayer.ended &&
+        audioPlayer.currentTime > 0;
+
+      if (!isPlaying) {
+        const audioIndex =
+          Math.floor(Math.random() * SUBSCRIBE_PROMPTS.length - 1) ?? 0;
+        randomTalkTime = randomTalkTimeGen();
+        audioPlayer.src = SUBSCRIBE_PROMPTS[audioIndex < 0 ? 0 : audioIndex];
+        audioPlayer.play();
+      }
+    }, randomTalkTime);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="advertContent__topWrapper">
