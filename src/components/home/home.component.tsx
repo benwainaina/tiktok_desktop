@@ -314,11 +314,12 @@ const NewFollowersCountComponent = ({
     useState<number>(newFollowersGoal);
   useEffect(() => {
     const fiftyfity = Math.ceil(Math.random() * 100);
+    const fiftyfityThres = fiftyfity > 20;
     if (newFollowers) {
       setPlayQueue([
         {
-          main: fiftyfity > 20 ? NEW_FOLLOWER_AUDIO : SUBSCRIBE_REQUEST,
-          secondary: CHEER_AUDIO,
+          main: fiftyfityThres ? NEW_FOLLOWER_AUDIO : SUBSCRIBE_REQUEST,
+          secondary: fiftyfityThres ? CHEER_AUDIO : undefined,
           followerPayload: payload,
           payload,
           newFollowers,
@@ -340,14 +341,18 @@ const NewFollowersCountComponent = ({
           newFollowersGoal: newFollowersGoalCount,
         } = playQueue[index];
         main.play();
-        secondary.play();
+        if (secondary) {
+          secondary.play();
+        }
         setNewFollow(followerPayload);
         setNewFollowersUpdate(newFollowersCount);
         setNewFollowersGoalUpdate(newFollowersGoalCount);
-        secondary.onended = () => {
-          playQueue.pop();
-          setPlayQueue([...playQueue]);
-        };
+        if (secondary) {
+          secondary.onended = () => {
+            playQueue.pop();
+            setPlayQueue([...playQueue]);
+          };
+        }
       }
     }
   }, [playQueue]);
